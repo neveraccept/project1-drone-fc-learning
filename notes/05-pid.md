@@ -5,14 +5,29 @@ Carbon Aeronautics.
 
 ## PID rời rạc trong firmware
 
+```math
+e_k = r_k - y_k \qquad (\text{giá trị mong muốn} - \text{giá trị đo})
 ```
-e_k  = setpoint − đo được
-P    = Kp · e_k
-I_k  = I_{k−1} + Ki · (e_k + e_{k−1}) · dt / 2      tích phân hình thang
-I_k  = kẹp trong [−I_lim, I_lim]                    chống bão hoà tích phân (anti-windup)
-D    = Kd · (e_k − e_{k−1}) / dt                    vi phân sai phân lùi
-u    = kẹp(P + I + D, ±U_lim)
+
+```math
+P_k = K_p \, e_k
 ```
+
+```math
+I_k = \operatorname{sat}_{\pm I_{lim}} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right)
+\qquad \text{(tích phân hình thang, chống bão hoà)}
+```
+
+```math
+D_k = K_d \, \frac{e_k - e_{k-1}}{\Delta t}
+\qquad \text{(vi phân sai phân lùi)}
+```
+
+```math
+u_k = \operatorname{sat}_{\pm U_{lim}} \left( P_k + I_k + D_k \right)
+```
+
+trong đó $`\operatorname{sat}_{\pm L}(x)`$ là phép kẹp $`x`$ vào đoạn $`[-L,\ L]`$.
 
 - **P** phản ứng theo sai số hiện tại. Kp lớn thì phản ứng nhanh, nhưng quá lớn sẽ
   dao động.

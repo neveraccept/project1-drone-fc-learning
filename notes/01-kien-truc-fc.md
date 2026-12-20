@@ -39,7 +39,12 @@ Những điểm đáng học:
 
 1. `imu_update()`: đọc gyro và gia tốc, chạy Kalman 1D cho roll và pitch.
 2. Tính gia tốc thẳng đứng trong hệ trái đất:
-   `a_z = −sin(θ)·ax + cos(θ)sin(φ)·ay + cos(θ)cos(φ)·az − 1`.
+
+   ```math
+   a_z = -\sin\theta \, a_x + \cos\theta \sin\phi \, a_y + \cos\theta \cos\phi \, a_z^{body} - 1
+   ```
+
+   với $`\phi`$ là góc roll, $`\theta`$ là góc pitch, gia tốc tính theo đơn vị g.
 3. `alt_kf_update()`: Kalman độ cao, chạy ở **mọi** vòng.
 4. `rc_fetch_and_map()`: đọc tay điều khiển, lọc mượt setpoint với hệ số 0.05
    (hằng số thời gian khoảng 40 ms).
@@ -50,11 +55,16 @@ Những điểm đáng học:
 
 ## Mixer quad X
 
-```
-esc_1 = T − u_roll − u_pitch − u_yaw
-esc_2 = T + u_roll + u_pitch − u_yaw
-esc_3 = T + u_roll − u_pitch + u_yaw
-esc_4 = T − u_roll + u_pitch + u_yaw
+```math
+\begin{bmatrix} m_1 \\ m_2 \\ m_3 \\ m_4 \end{bmatrix}
+=
+\begin{bmatrix}
+1 & -1 & -1 & -1 \\
+1 & +1 & +1 & -1 \\
+1 & +1 & -1 & +1 \\
+1 & -1 & +1 & +1
+\end{bmatrix}
+\begin{bmatrix} T \\ u_{roll} \\ u_{pitch} \\ u_{yaw} \end{bmatrix}
 ```
 
 Mỗi lệnh roll, pitch, yaw tăng ga hai motor và giảm ga hai motor còn lại, nên tổng
@@ -62,7 +72,7 @@ lực nâng gần như không đổi. Yaw dùng chênh lệch mômen phản lự
 quay ngược chiều nhau.
 
 Dải ESC: 800 (chưa arm), 900 (mức thấp nhất khi đã arm), 1600 (mức cao nhất). Với
-LEDC 11 bit ở 391 Hz, mỗi đơn vị dài 2557 µs / 2048 ≈ 1.25 µs. Vì vậy 800–1600
+LEDC 11 bit ở 391 Hz, mỗi đơn vị dài $`2557\,\mu s / 2048 \approx 1.25\,\mu s`$. Vì vậy 800–1600
 tương ứng xung khoảng 1000–2000 µs, đúng chuẩn PWM của ESC.
 
 ## Các chế độ bay
