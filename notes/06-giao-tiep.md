@@ -23,7 +23,7 @@ byte chứa 16 kênh × 11 bit, 1 byte cờ, rồi byte kết thúc `0x00`. Giá
 
 **CRSF** (bộ thu RP3 ExpressLRS mình có): UART 420000 baud, không đảo, khung có độ
 dài thay đổi và có **CRC8**. CRSF hai chiều nên gửi được telemetry (điện áp pin...)
-ngược về tay điều khiển. Bản `DroneFC_CRSF_DShot` dùng giao thức này.
+ngược về tay điều khiển.
 
 ## FC → ESC
 

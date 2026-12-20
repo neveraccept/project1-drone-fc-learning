@@ -40,11 +40,28 @@ Những điểm đáng học:
 1. `imu_update()`: đọc gyro và gia tốc, chạy Kalman 1D cho roll và pitch.
 2. Tính gia tốc thẳng đứng trong hệ trái đất:
 
+   Gia tốc kế đo trong **hệ thân máy** (gắn với drone). Muốn biết drone đang tăng
+   tốc lên hay xuống, cần chiếu ba thành phần đó lên **trục thẳng đứng của mặt đất**
+   rồi trừ đi trọng lực:
+
    ```math
-   a_z = -\sin\theta \, a_x + \cos\theta \sin\phi \, a_y + \cos\theta \cos\phi \, a_z^{body} - 1
+   a_{z}^{E} = -\sin\theta \, a_x^{B} + \cos\theta \sin\phi \, a_y^{B} + \cos\theta \cos\phi \, a_z^{B} - 1
    ```
 
-   với $`\phi`$ là góc roll, $`\theta`$ là góc pitch, gia tốc tính theo đơn vị g.
+   | Ký hiệu | Ý nghĩa |
+   |---|---|
+   | $`a_x^{B},\ a_y^{B},\ a_z^{B}`$ | gia tốc đo theo 3 trục **thân máy** (đơn vị g) |
+   | $`a_{z}^{E}`$ | gia tốc theo phương thẳng đứng của **mặt đất**, đã trừ trọng lực (g) |
+   | $`\phi,\ \theta`$ | góc roll và pitch từ Kalman 1D |
+   | $`-1`$ | trừ 1 g trọng lực: drone đứng yên thì $`a_{z}^{E} = 0`$ |
+
+   Ba hệ số $`-\sin\theta`$, $`\cos\theta\sin\phi`$, $`\cos\theta\cos\phi`$ chính
+   là hàng cuối của ma trận quay từ hệ thân máy sang hệ mặt đất (khi bỏ qua yaw).
+   Kết quả được đưa vào Kalman độ cao, đổi sang cm/s² bằng cách nhân 981.
+
+   ```
+   acc_earth_z = −sin(θ)·ax + cos(θ)·sin(φ)·ay + cos(θ)·cos(φ)·az − 1
+   ```
 3. `alt_kf_update()`: Kalman độ cao, chạy ở **mọi** vòng.
 4. `rc_fetch_and_map()`: đọc tay điều khiển, lọc mượt setpoint với hệ số 0.05
    (hằng số thời gian khoảng 40 ms).
@@ -54,6 +71,35 @@ Những điểm đáng học:
 7. Mixer quad X, kẹp giới hạn rồi xuất ESC.
 
 ## Mixer quad X
+
+Mixer chuyển 4 lệnh điều khiển (ga $`T`$, roll, pitch, yaw) thành 4 lệnh riêng cho
+từng motor. Muốn hiểu dấu +/− trong mixer thì phải biết vị trí của từng motor.
+
+### Vị trí và chiều quay của motor
+
+Theo sơ đồ khung đi kèm dự án (`Tài liệu kèm theo/Sơ đồ/sơ đồ virex v8.png`), trục X
+hướng về phía trước, trục Y hướng sang phải:
+
+```
+          Trước (trục X)
+      M3 (GPIO25)      M1 (GPIO27)
+             \          /
+              \        /
+               [  FC  ]          ──► Phải (trục Y)
+              /        \
+             /          \
+      M2 (GPIO26)      M4 (GPIO33)
+            Sau
+```
+
+| Motor | Vị trí | Chân ESP32 | Cặp quay cùng chiều |
+|---|---|---|---|
+| M1 | trước phải | GPIO 27 | M1, M2 (chéo nhau) |
+| M2 | sau trái | GPIO 26 | M1, M2 |
+| M3 | trước trái | GPIO 25 | M3, M4 (chéo nhau) |
+| M4 | sau phải | GPIO 33 | M3, M4 |
+
+### Ma trận phân phối
 
 ```math
 \begin{bmatrix} m_1 \\ m_2 \\ m_3 \\ m_4 \end{bmatrix}
@@ -67,13 +113,58 @@ Những điểm đáng học:
 \begin{bmatrix} T \\ u_{roll} \\ u_{pitch} \\ u_{yaw} \end{bmatrix}
 ```
 
-Mỗi lệnh roll, pitch, yaw tăng ga hai motor và giảm ga hai motor còn lại, nên tổng
-lực nâng gần như không đổi. Yaw dùng chênh lệch mômen phản lực giữa hai cặp motor
-quay ngược chiều nhau.
+```
+esc_1 = T − u_roll − u_pitch − u_yaw
+esc_2 = T + u_roll + u_pitch − u_yaw
+esc_3 = T + u_roll − u_pitch + u_yaw
+esc_4 = T − u_roll + u_pitch + u_yaw
+```
 
-Dải ESC: 800 (chưa arm), 900 (mức thấp nhất khi đã arm), 1600 (mức cao nhất). Với
-LEDC 11 bit ở 391 Hz, mỗi đơn vị dài $`2557\,\mu s / 2048 \approx 1.25\,\mu s`$. Vì vậy 800–1600
-tương ứng xung khoảng 1000–2000 µs, đúng chuẩn PWM của ESC.
+Cách đọc từng cột của ma trận:
+
+- **Cột roll** $`(-, +, +, -)`$: tăng ga hai motor bên **trái** (M2, M3), giảm ga hai
+  motor bên **phải** (M1, M4). Bên trái nâng lên nên drone nghiêng sang phải.
+- **Cột pitch** $`(-, +, -, +)`$: tăng ga hai motor phía **sau** (M2, M4), giảm ga hai
+  motor phía **trước** (M1, M3). Đuôi nâng lên nên drone chúi mũi xuống.
+- **Cột yaw** $`(-, -, +, +)`$: tăng ga cặp chéo M3, M4 và giảm ga cặp chéo M1, M2.
+  Hai cặp quay ngược chiều nhau, nên mômen phản lực của chúng không còn triệt tiêu
+  và drone xoay quanh trục đứng.
+
+Trong mỗi cột có hai dấu + và hai dấu −, nên tổng lực nâng của 4 motor gần như
+không đổi. Nhờ vậy lệnh roll, pitch, yaw không làm drone bị bốc lên hay tụt xuống.
+
+> Lưu ý khi đọc tài liệu gốc: mục 5.5 của `TAI_LIEU_TU_HOC.docx` viết "động cơ 1 và 4
+> quay cùng chiều". Theo cột yaw của chính ma trận đó và theo sơ đồ khung, cặp quay
+> cùng chiều là **M1 và M2** (một cặp chéo), cặp còn lại là **M3 và M4**.
+
+### Quy đổi giá trị ESC sang độ rộng xung
+
+Dải ESC: 800 (chưa arm), 900 (mức thấp nhất khi đã arm), 1600 (mức cao nhất).
+Bộ LEDC của ESP32 chạy ở 391 Hz với độ phân giải 11 bit ($`2^{11} = 2048`$ mức), nên
+mỗi đơn vị dài:
+
+```math
+T_{pwm} = \frac{1}{391\ \text{Hz}} \approx 2557.5\ \mu s,
+\qquad
+\Delta_{pwm} = \frac{T_{pwm}}{2^{11}} = \frac{2557.5}{2048} \approx 1.249\ \mu s
+```
+
+Độ rộng xung ứng với giá trị $`m`$ ghi vào ESC:
+
+```math
+t_{xung} = m \cdot \Delta_{pwm}
+\quad\Rightarrow\quad
+800 \mapsto 999\ \mu s,
+\qquad
+1600 \mapsto 1998\ \mu s
+```
+
+```
+T_pwm = 1/391 ≈ 2557.5 µs      Δ = 2557.5 / 2048 ≈ 1.249 µs/đơn vị
+800  → 999 µs     1600 → 1998 µs
+```
+
+Như vậy dải 800–1600 tương ứng xung khoảng 1000–2000 µs, đúng chuẩn PWM của ESC.
 
 ## Các chế độ bay
 
