@@ -4,6 +4,11 @@ Note này dành cho người mới, chưa biết gì về drone. Đọc xong s�
 điều khiển bằng cách nào, vì sao cần bộ điều khiển bay, và các note còn lại nói về
 phần nào. Gặp từ lạ thì tra ở [thuat-ngu.md](thuat-ngu.md).
 
+Các note phân tích firmware gốc [ESP32_FC](https://github.com/KyThuatUAV/ESP32_FC)
+nên hay nhắc tên file của nó (ví dụ `imu_icm20602.ino`). Repo này không chứa firmware
+gốc. Muốn xem code thì mở file tương ứng trong [`firmware/LearnFC/`](../firmware/LearnFC/);
+bảng đối chiếu đầy đủ ở đầu [01-kien-truc-fc.md](01-kien-truc-fc.md).
+
 ## Cần biết trước
 
 - **Lập trình:** C/C++ cơ bản để đọc firmware, Python cơ bản để chạy mô phỏng.

@@ -1,7 +1,9 @@
 # 05. Điều khiển PID xếp tầng
 
-Nguồn: `pid.ino`, `control_task.ino`. Firmware học cấu trúc xếp tầng từ tài liệu của
-Carbon Aeronautics.
+Nguồn: `pid.ino`, `control_task.ino` của firmware gốc. Firmware học cấu trúc xếp tầng
+từ tài liệu của Carbon Aeronautics. Code tương ứng trong repo:
+[`firmware/LearnFC/pid.h`](../firmware/LearnFC/pid.h) và hàm `control_task` trong
+[`LearnFC.ino`](../firmware/LearnFC/LearnFC.ino).
 
 PID là bộ điều khiển phản hồi. Ở mỗi chu kì, bộ điều khiển so **giá trị mong muốn**
 với **giá trị đo được**, rồi tính tín hiệu điều khiển để kéo sai lệch về 0. Tín hiệu

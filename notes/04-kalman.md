@@ -80,6 +80,10 @@ Hiệu chỉnh:  K  = P⁻ Hᵀ (H P⁻ Hᵀ + R)⁻¹
 
 Q lớn nghĩa là ít tin mô hình. R lớn nghĩa là ít tin phép đo.
 
+Code tương ứng trong repo: [`firmware/LearnFC/attitude_kf.h`](../firmware/LearnFC/attitude_kf.h)
+(Kalman góc) và [`altitude_kf.h`](../firmware/LearnFC/altitude_kf.h) (Kalman độ cao).
+Trong firmware gốc là hàm `imu_kalman_1d()` và file `altitude_kf.ino`.
+
 ## 1. Kalman 1D cho góc roll/pitch (`imu_kalman_1d`)
 
 Firmware học cách làm này từ tài liệu của Carbon Aeronautics.
