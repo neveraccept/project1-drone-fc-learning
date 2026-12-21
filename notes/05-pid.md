@@ -57,7 +57,7 @@ P_k = K_p \, e_k
    phân (anti-windup).
 
 ```math
-I_k = \operatorname{sat}_{\pm I_{lim}} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right)
+I_k = \mathrm{sat}_{\pm I_{lim}} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right)
 ```
 
 4. **Khâu D:** xấp xỉ đạo hàm bằng **sai phân lùi**.
@@ -69,13 +69,13 @@ D_k = K_d \, \frac{e_k - e_{k-1}}{\Delta t}
 5. **Tổng hợp:** cộng ba khâu rồi kẹp đầu ra.
 
 ```math
-u_k = \operatorname{sat}_{\pm U_{lim}} \left( P_k + I_k + D_k \right)
+u_k = \mathrm{sat}_{\pm U_{lim}} \left( P_k + I_k + D_k \right)
 ```
 
-trong đó $`\operatorname{sat}_{\pm L}(x)`$ là phép kẹp $`x`$ vào đoạn $`[-L,\ L]`$:
+trong đó $`\mathrm{sat}_{\pm L}(x)`$ là phép kẹp $`x`$ vào đoạn $`[-L,\ L]`$:
 
 ```math
-\operatorname{sat}_{\pm L}(x) =
+\mathrm{sat}_{\pm L}(x) =
 \begin{cases}
 -L & \text{nếu } x < -L \\
 x  & \text{nếu } -L \le x \le L \\
@@ -181,14 +181,14 @@ e_k = v_{z,sp} - \hat{v}_{z,k}
 1. **Khâu P bị kẹp riêng** trong ±200, để một cú nhiễu baro không đẩy ga vọt lên.
 
 ```math
-P_k = \operatorname{sat}_{\pm 200} \left( K_p \, e_k \right), \qquad K_p = 3
+P_k = \mathrm{sat}_{\pm 200} \left( K_p \, e_k \right), \qquad K_p = 3
 ```
 
 2. **Khâu I không được âm** và tối đa 700. Khâu I gánh phần **ga treo máy** (hover
    throttle), tức lượng ga cần để drone lơ lửng.
 
 ```math
-I_k = \operatorname{sat}_{[0,\ 700]} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right), \qquad K_i = 15
+I_k = \mathrm{sat}_{[0,\ 700]} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right), \qquad K_i = 15
 ```
 
 Ga đưa ra ESC:
