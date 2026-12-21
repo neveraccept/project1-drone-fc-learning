@@ -5,7 +5,7 @@
 | | SPI (ICM-20602) | I2C (BMP388) |
 |---|---|---|
 | Số dây | 4: SCK, MOSI, MISO, CS | 2: SDA, SCL |
-| Tốc độ trong firmware | 10 MHz | 400 kHz (mặc định của Wire) |
+| Tốc độ trong firmware | 10 MHz | 400 kHz (đặt bằng `Wire.setClock(400000)`; mặc định của Wire là 100 kHz) |
 | Chọn thiết bị | chân CS riêng cho từng thiết bị | địa chỉ 7 bit (0x76 hoặc 0x77) |
 | Song công | toàn song công | bán song công |
 | Phù hợp với | dữ liệu nhanh: IMU đọc ở 500 Hz | dữ liệu chậm: baro ở 50 Hz |
@@ -19,7 +19,7 @@ ghi địa chỉ thanh ghi và lúc đọc.
 **SBUS** (bản level_1): UART 100000 baud, 8E2, **tín hiệu đảo**. ESP32 đảo được bằng
 phần cứng UART nên không cần mạch đảo bên ngoài. Mỗi khung dài 25 byte: `0x0F`, 22
 byte chứa 16 kênh × 11 bit, 1 byte cờ, rồi byte kết thúc `0x00`. Giá trị thô 173–1811
-được quy đổi ra dải 1000–2000. Nếu quá 200 ms không có khung mới thì coi là mất sóng.
+được quy đổi ra dải 990–2010 (xấp xỉ 1000–2000). Nếu quá 200 ms không có khung mới thì coi là mất sóng.
 
 **CRSF** (bộ thu RP3 ExpressLRS mình có): UART 420000 baud, không đảo, khung có độ
 dài thay đổi và có **CRC8**. CRSF hai chiều nên gửi được telemetry (điện áp pin...)
