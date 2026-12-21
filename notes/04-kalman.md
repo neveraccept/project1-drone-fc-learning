@@ -37,24 +37,24 @@ Mỗi chu kì gồm hai bước:
 1. **Dự đoán (predict):** dùng mô hình và đầu vào để đoán trạng thái mới. Độ bất
    định P tăng thêm một lượng Q.
 
-   ```math
-   \hat{x}_k^- = F \hat{x}_{k-1} + G u_k
-   \qquad
-   P_k^- = F P_{k-1} F^\top + Q
-   ```
+```math
+\hat{x}_k^- = F \hat{x}_{k-1} + G u_k
+\qquad
+P_k^- = F P_{k-1} F^\top + Q
+```
 
 2. **Hiệu chỉnh (correct):** so với phép đo z. Độ lợi K quyết định tin phép đo đến
    đâu. Sau bước này P giảm.
 
-   ```math
-   K_k = P_k^- H^\top \left( H P_k^- H^\top + R \right)^{-1}
-   ```
+```math
+K_k = P_k^- H^\top \left( H P_k^- H^\top + R \right)^{-1}
+```
 
-   ```math
-   \hat{x}_k = \hat{x}_k^- + K_k \left( z_k - H \hat{x}_k^- \right)
-   \qquad
-   P_k = \left( I - K_k H \right) P_k^-
-   ```
+```math
+\hat{x}_k = \hat{x}_k^- + K_k \left( z_k - H \hat{x}_k^- \right)
+\qquad
+P_k = \left( I - K_k H \right) P_k^-
+```
 
    Cách đọc: $`z_k - H \hat{x}_k^-`$ là **phần lệch** giữa số đo và dự đoán
    (innovation). Ước lượng mới bằng dự đoán cộng thêm một phần $`K`$ của phần lệch.
@@ -99,23 +99,23 @@ thành số vô hướng:
 
 1. **Dự đoán:** tích phân gyro, độ bất định tăng thêm.
 
-   ```math
-   \hat{x}_k^- = \hat{x}_{k-1} + \Delta t \, \omega_k
-   \qquad
-   P_k^- = P_{k-1} + \left( \Delta t \, \sigma_{rate} \right)^2
-   ```
+```math
+\hat{x}_k^- = \hat{x}_{k-1} + \Delta t \, \omega_k
+\qquad
+P_k^- = P_{k-1} + \left( \Delta t \, \sigma_{rate} \right)^2
+```
 
 2. **Hiệu chỉnh:** kéo về phía góc của gia tốc kế.
 
-   ```math
-   K_k = \frac{P_k^-}{P_k^- + \sigma_{meas}^2}
-   ```
+```math
+K_k = \frac{P_k^-}{P_k^- + \sigma_{meas}^2}
+```
 
-   ```math
-   \hat{x}_k = \hat{x}_k^- + K_k \left( z_k - \hat{x}_k^- \right)
-   \qquad
-   P_k = \left( 1 - K_k \right) P_k^-
-   ```
+```math
+\hat{x}_k = \hat{x}_k^- + K_k \left( z_k - \hat{x}_k^- \right)
+\qquad
+P_k = \left( 1 - K_k \right) P_k^-
+```
 
 Mã C tương ứng trong firmware (`state` là $`\hat{x}`$, `variance` là $`P`$,
 `gain` là $`K`$):

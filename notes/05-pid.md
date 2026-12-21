@@ -42,35 +42,35 @@ Mỗi chu kì, hàm `pid_step()` làm 5 bước:
 
 1. **Tính sai số:** giá trị mong muốn trừ giá trị đo.
 
-   ```math
-   e_k = r_k - y_k
-   ```
+```math
+e_k = r_k - y_k
+```
 
 2. **Khâu P:** tỉ lệ với sai số hiện tại.
 
-   ```math
-   P_k = K_p \, e_k
-   ```
+```math
+P_k = K_p \, e_k
+```
 
 3. **Khâu I:** cộng dồn theo **quy tắc hình thang** (lấy trung bình sai số của hai
    chu kì liên tiếp), rồi kẹp trong $`[-I_{lim},\ I_{lim}]`$ để chống bão hoà tích
    phân (anti-windup).
 
-   ```math
-   I_k = \operatorname{sat}_{\pm I_{lim}} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right)
-   ```
+```math
+I_k = \operatorname{sat}_{\pm I_{lim}} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right)
+```
 
 4. **Khâu D:** xấp xỉ đạo hàm bằng **sai phân lùi**.
 
-   ```math
-   D_k = K_d \, \frac{e_k - e_{k-1}}{\Delta t}
-   ```
+```math
+D_k = K_d \, \frac{e_k - e_{k-1}}{\Delta t}
+```
 
 5. **Tổng hợp:** cộng ba khâu rồi kẹp đầu ra.
 
-   ```math
-   u_k = \operatorname{sat}_{\pm U_{lim}} \left( P_k + I_k + D_k \right)
-   ```
+```math
+u_k = \operatorname{sat}_{\pm U_{lim}} \left( P_k + I_k + D_k \right)
+```
 
 trong đó $`\operatorname{sat}_{\pm L}(x)`$ là phép kẹp $`x`$ vào đoạn $`[-L,\ L]`$:
 
@@ -180,16 +180,16 @@ e_k = v_{z,sp} - \hat{v}_{z,k}
 
 1. **Khâu P bị kẹp riêng** trong ±200, để một cú nhiễu baro không đẩy ga vọt lên.
 
-   ```math
-   P_k = \operatorname{sat}_{\pm 200} \left( K_p \, e_k \right), \qquad K_p = 3
-   ```
+```math
+P_k = \operatorname{sat}_{\pm 200} \left( K_p \, e_k \right), \qquad K_p = 3
+```
 
 2. **Khâu I không được âm** và tối đa 700. Khâu I gánh phần **ga treo máy** (hover
    throttle), tức lượng ga cần để drone lơ lửng.
 
-   ```math
-   I_k = \operatorname{sat}_{[0,\ 700]} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right), \qquad K_i = 15
-   ```
+```math
+I_k = \operatorname{sat}_{[0,\ 700]} \left( I_{k-1} + K_i \, \frac{e_k + e_{k-1}}{2} \, \Delta t \right), \qquad K_i = 15
+```
 
 Ga đưa ra ESC:
 
@@ -212,9 +212,9 @@ ga   = ESC_IDLE + P + I
   I bị giảm 10 % mỗi vòng. Mục đích là để I không tích luỹ trong lúc chưa cất cánh,
   tránh drone bị lật ngay khi vừa nhấc lên.
 
-  ```math
-  I_k \leftarrow 0.9 \, I_k
-  ```
+```math
+I_k \leftarrow 0.9 \, I_k
+```
 
   Ở 500 Hz, sau khoảng 0.1 s (50 vòng) khâu I chỉ còn $`0.9^{50} \approx 0.5\,\%`$
   giá trị ban đầu.
@@ -222,13 +222,13 @@ ga   = ESC_IDLE + P + I
 - Setpoint từ cần gạt được lọc mượt (hệ số 0.05, khoảng 40 ms), để khâu D không bị
   "giật" khi cần gạt thay đổi đột ngột. Đây là bộ lọc thông thấp bậc 1:
 
-  ```math
-  r_k = (1 - a) \, r_{k-1} + a \, r_{cmd,k}, \qquad a = 0.05
-  ```
+```math
+r_k = (1 - a) \, r_{k-1} + a \, r_{cmd,k}, \qquad a = 0.05
+```
 
-  ```math
-  \tau = \frac{\Delta t \, (1 - a)}{a} = \frac{0.002 \cdot 0.95}{0.05} \approx 38\ \text{ms}
-  ```
+```math
+\tau = \frac{\Delta t \, (1 - a)}{a} = \frac{0.002 \cdot 0.95}{0.05} \approx 38\ \text{ms}
+```
 
 ## Kết quả mô phỏng 3 (tóm tắt)
 

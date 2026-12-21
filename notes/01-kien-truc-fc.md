@@ -44,9 +44,9 @@ Những điểm đáng học:
    tốc lên hay xuống, cần chiếu ba thành phần đó lên **trục thẳng đứng của mặt đất**
    rồi trừ đi trọng lực:
 
-   ```math
-   a_{z}^{E} = -\sin\theta \, a_x^{B} + \cos\theta \sin\phi \, a_y^{B} + \cos\theta \cos\phi \, a_z^{B} - 1
-   ```
+```math
+a_{z}^{E} = -\sin\theta \, a_x^{B} + \cos\theta \sin\phi \, a_y^{B} + \cos\theta \cos\phi \, a_z^{B} - 1
+```
 
    | Ký hiệu | Ý nghĩa |
    |---|---|
