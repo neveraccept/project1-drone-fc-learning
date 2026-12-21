@@ -35,3 +35,15 @@ và độ phân giải bị giới hạn.
 (0–2047), 1 bit yêu cầu telemetry và 4 bit CRC. DShot600 truyền 600 kbit/s, mỗi khung
 khoảng 27 µs. DShot không cần hiệu chỉnh dải ga và chống nhiễu tốt hơn PWM. Trên
 ESP32, DShot thường được tạo bằng ngoại vi **RMT**.
+
+## Áp dụng vào bộ linh kiện của dự án
+
+Bộ thu RP3 và ESC GOKU G55M trong danh sách linh kiện dùng **CRSF** và **DShot**,
+còn firmware level_1 và LearnFC dùng **SBUS** và **PWM**. Phần thuật toán (IMU,
+Kalman, PID, mixer) không phụ thuộc vào giao thức, nên có hai cách:
+
+- Giữ nguyên firmware: chỉnh bộ thu xuất SBUS và cho ESC nhận PWM.
+- Viết thêm driver CRSF (đọc bộ thu) và DShot (xuất ESC). Khi đó chỉ thay hai file
+  `sbus.cpp` và `esc_pwm.cpp` trong LearnFC, phần còn lại giữ nguyên.
+
+Cả hai cách đều chưa được thử trên phần cứng.

@@ -1,7 +1,7 @@
 # Arduino UNO Q: định hướng phát triển cho Project 2
 
 Thư mục này ghi lại định hướng dùng **Arduino UNO Q** trong giai đoạn tiếp theo của
-dự án drone (học phần Project 2), và là nơi lưu code thử nghiệm trên UNO Q.
+dự án drone (học phần Project 2). Hiện thư mục chỉ có định hướng, chưa có code.
 
 ## Phân chia vai trò
 
@@ -25,15 +25,11 @@ AI là hai thiết bị riêng.
 
 ## Kiến trúc dự kiến
 
-```
- Camera ──► UNO Q (Linux: AI, thị giác máy tính)
-                │
-                │  UART: lệnh mức cao (góc mong muốn, tốc độ lên xuống, chế độ bay)
-                ▼
-            ESP32 (flight controller: IMU, Kalman, PID, mixer)
-                │
-                ▼
-            4 ESC + motor
+```mermaid
+flowchart TD
+    CAM["Camera"] --> Q["UNO Q (Linux)<br/>AI, thị giác máy tính"]
+    Q -->|"UART: lệnh mức cao<br/>(góc mong muốn, tốc độ lên xuống, chế độ bay)"| E["ESP32 (flight controller)<br/>IMU, Kalman, PID, mixer"]
+    E --> M["4 ESC + motor"]
 ```
 
 Nguyên tắc an toàn: ESP32 luôn giữ quyền điều khiển cuối cùng. Nếu mất kết nối với

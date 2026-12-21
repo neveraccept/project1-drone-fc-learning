@@ -55,6 +55,9 @@ tìm hiểu:
 
 ## Biên dịch và nạp
 
+Linh kiện, sơ đồ mạch, bảng nối dây và cách cài Arduino IDE từng bước: xem
+[PHAN-CUNG.md](PHAN-CUNG.md). Tóm tắt:
+
 1. Arduino IDE, cài board **esp32 by Espressif** (bản 2.x hoặc 3.x). Không cần thư
    viện ngoài.
 2. Mở `LearnFC/LearnFC.ino`, chọn board **ESP32 Dev Module**, rồi nạp.

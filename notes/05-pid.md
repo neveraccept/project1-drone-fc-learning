@@ -144,10 +144,13 @@ Tầng ngoài chỉ có khâu P, nên có thể viết gọn:
 \omega_{sp} = K_{p,tilt} \left( \phi_{sp} - \hat{\phi} \right), \qquad K_{p,tilt} = 10
 ```
 
-```
-góc mong muốn ─► [PID góc] ─► tốc độ góc mong muốn ─► [PID tốc độ góc] ─► u_roll ─► mixer
-                    ▲                                         ▲
-               góc (Kalman)                              gyro (°/s)
+```mermaid
+flowchart LR
+    SP["Góc mong muốn<br/>(tay điều khiển)"] --> T["PID góc<br/>(tầng ngoài)"]
+    T -->|"tốc độ góc mong muốn"| R["PID tốc độ góc<br/>(tầng trong)"]
+    R -->|"u_roll"| M["Mixer"]
+    K["Góc từ Kalman"] --> T
+    G["Gyro (°/s)"] --> R
 ```
 
 | Tầng | $`K_p`$ | $`K_i`$ | $`K_d`$ | $`I_{lim}`$ | $`U_{lim}`$ |

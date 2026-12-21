@@ -18,10 +18,12 @@ Mô phỏng trả lời các câu hỏi này bằng con số và đồ thị.
 
 Cả ba mô phỏng đều làm theo cùng một quy trình 3 bước:
 
-```
- 1. Tạo "drone ảo"           2. Giả lập cảm biến            3. Chạy thuật toán của firmware
- có chuyển động biết trước ─► sinh số đo có nhiễu, sai lệch ─► rồi so kết quả với chuyển động thật
- (đáp án)                     giống cảm biến thật
+```mermaid
+flowchart LR
+    A["1. Tạo drone ảo<br/>chuyển động biết trước<br/>(đáp án)"] --> B["2. Giả lập cảm biến<br/>sinh số đo có nhiễu,<br/>sai lệch như thật"]
+    B --> C["3. Chạy thuật toán<br/>của firmware"]
+    C --> D["So kết quả<br/>với đáp án"]
+    A -.-> D
 ```
 
 1. **Tạo drone ảo có đáp án.** Mình tự quy định drone chuyển động thế nào. Ví dụ:

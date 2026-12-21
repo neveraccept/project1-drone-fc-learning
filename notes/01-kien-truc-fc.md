@@ -1,7 +1,23 @@
 # 01. Kiến trúc bộ điều khiển bay KyThuatUAV_FC_level_1
 
-Ghi chú khi đọc mã nguồn `ESP32_FC/CODE_FC/KyThuatUAV_FC_level_1`
-(tác giả Nguyễn Văn Quý, GPL-3.0).
+Ghi chú khi đọc mã nguồn `CODE_FC/KyThuatUAV_FC_level_1` trong dự án
+[ESP32_FC](https://github.com/KyThuatUAV/ESP32_FC) (tác giả Nguyễn Văn Quý, GPL-3.0).
+Mới bắt đầu thì nên đọc [00-nhap-mon.md](00-nhap-mon.md) trước.
+
+Các notes nhắc tới tên file của firmware gốc. Repo này không chứa firmware gốc, nhưng
+mỗi file đều có phần tương ứng trong firmware LearnFC (thư mục
+[`firmware/LearnFC/`](../firmware/LearnFC/)) để đọc song song:
+
+| File trong firmware gốc | Tương ứng trong LearnFC |
+|---|---|
+| `KyThuatUAV_FC_level_1.ino` (cấu hình, setup, các task) | `config.h`, `LearnFC.ino` |
+| `control_task.ino` | `LearnFC.ino` (hàm `control_task`), `mixer.h` |
+| `imu_icm20602.ino` | `icm20602.cpp`, `attitude_kf.h` |
+| `altitude_kf.ino` | `altitude_kf.h` |
+| `baro_bmp388.ino` | `bmp388.cpp` |
+| `pid.ino` | `pid.h` |
+| `rc_sbus.ino` | `sbus.cpp` |
+| `esc_output.ino` | `esc_pwm.cpp` |
 
 ## Phần cứng
 
@@ -13,9 +29,8 @@ Ghi chú khi đọc mã nguồn `ESP32_FC/CODE_FC/KyThuatUAV_FC_level_1`
 | Bộ thu | SBUS (tín hiệu đảo) | UART2 100000 baud 8E2 | RX 35 |
 | ESC × 4 | PWM chuẩn | LEDC 391 Hz, 11 bit | 27, 26, 25, 33 |
 
-Bộ linh kiện mình có (RP3 ELRS, GOKU G55M) dùng **CRSF** và **DShot**. Bản level_1
-lại dùng SBUS và PWM. Phần thuật toán (IMU, Kalman, PID, mixer) giống nhau, chỉ
-khác driver bộ thu và driver ESC.
+Danh sách linh kiện đầy đủ và bảng nối dây xem
+[firmware/PHAN-CUNG.md](../firmware/PHAN-CUNG.md).
 
 ## Chia tác vụ FreeRTOS
 
